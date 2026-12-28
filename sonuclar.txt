@@ -3,166 +3,223 @@
 # PENCERE: 5 DAKİKA
 ######################################################################
 Pencere: 5 dakika
-Toplam pencere (satır): 12319
-Etiket dağılımı (0 normal, 1 saldırı): {0: 11215, 1: 1104}
-Senaryo bazında pencere sayısı: {'normal': 11215, 'yogun': 223, 'cok_hesap': 106, 'yayilmis': 775}
+Toplam pencere (satır): 14195
+Etiket dağılımı (0 normal, 1 saldırı): {0: 12689, 1: 1506}
+Senaryo bazında pencere sayısı: {'normal': 11215, 'yogun': 223, 'cok_hesap': 106, 'yayilmis': 775, 'karma': 1876}
 
 Örnek satırlar (her senaryodan biri):
 {'senaryo': 'normal', 'etiket': 0, 'basarisiz_sayi': 1, 'yogunluk': 0.2, 'hesap_cesitliligi': 1, 'ort_aralik': 300, 'min_aralik': 300, 'basarisizlik_orani': 1.0}
 {'senaryo': 'yogun', 'etiket': 1, 'basarisiz_sayi': 2, 'yogunluk': 0.4, 'hesap_cesitliligi': 1, 'ort_aralik': 6.0, 'min_aralik': 6.0, 'basarisizlik_orani': 1.0}
 {'senaryo': 'cok_hesap', 'etiket': 1, 'basarisiz_sayi': 2, 'yogunluk': 0.4, 'hesap_cesitliligi': 1, 'ort_aralik': 7.0, 'min_aralik': 7.0, 'basarisizlik_orani': 1.0}
 {'senaryo': 'yayilmis', 'etiket': 1, 'basarisiz_sayi': 1, 'yogunluk': 0.2, 'hesap_cesitliligi': 1, 'ort_aralik': 300, 'min_aralik': 300, 'basarisizlik_orani': 1.0}
-egitim     pencere: 7137  saldırı:  575  normal: 6562  IP: 1062
-dogrulama  pencere: 2680  saldırı:  244  normal: 2436  IP: 354
-test       pencere: 2502  saldırı:  285  normal: 2217  IP: 354
+{'senaryo': 'karma', 'etiket': 0, 'basarisiz_sayi': 2, 'yogunluk': 0.4, 'hesap_cesitliligi': 1, 'ort_aralik': 28.0, 'min_aralik': 28.0, 'basarisizlik_orani': 0.667}
+egitim     pencere: 8219  saldırı:  778  normal: 7441  IP: 1086
+dogrulama  pencere: 3103  saldırı:  351  normal: 2752  IP: 362
+test       pencere: 2873  saldırı:  377  normal: 2496  IP: 362
 
-=== (a) F1'i en yüksek eşik: eşik = pencerede 6+ başarısız giriş ===
-TEST  DP=55 YP=0 YN=230 DN=2217
-      Kesinlik=1.00  Duyarlılık=0.19  F1=0.32  Yanlış alarm oranı=0.00
-      yogun      pencere:  48  yakalanan: 44 (duyarlılık 0.92)
-      yayilmis   pencere: 217  yakalanan: 0 (duyarlılık 0.00)
-      cok_hesap  pencere:  20  yakalanan: 11 (duyarlılık 0.55)
-      normal     pencere: 2217  yanlış alarm: 0 (oran 0.00)
+=== (a) F1'i en yüksek eşik: eşik = pencerede 1+ başarısız giriş ===
+TEST  DP=373 YP=716 YN=4 DN=1780
+      Kesinlik=0.34  Duyarlılık=0.99  F1=0.51  Yanlış alarm oranı=0.29
+      yogun      pencere:  48  yakalanan: 48 (duyarlılık 1.00)
+      yayilmis   pencere: 217  yakalanan: 217 (duyarlılık 1.00)
+      cok_hesap  pencere:  20  yakalanan: 19 (duyarlılık 0.95)
+      karma      pencere: 371  duyarlılık 0.97  yanlış alarm 0.24  F1 0.72
+      normal     pencere: 2217  yanlış alarm: 649 (oran 0.29)
 
 === (b) Yanlış alarm <= %5 koşullu eşik: eşik = pencerede 6+ başarısız giriş ===
-TEST  DP=55 YP=0 YN=230 DN=2217
-      Kesinlik=1.00  Duyarlılık=0.19  F1=0.32  Yanlış alarm oranı=0.00
+TEST  DP=83 YP=1 YN=294 DN=2495
+      Kesinlik=0.99  Duyarlılık=0.22  F1=0.36  Yanlış alarm oranı=0.00
       yogun      pencere:  48  yakalanan: 44 (duyarlılık 0.92)
       yayilmis   pencere: 217  yakalanan: 0 (duyarlılık 0.00)
       cok_hesap  pencere:  20  yakalanan: 11 (duyarlılık 0.55)
+      karma      pencere: 371  duyarlılık 0.30  yanlış alarm 0.00  F1 0.46
       normal     pencere: 2217  yanlış alarm: 0 (oran 0.00)
-Seçilen RF ayarı (ağaç sayısı, derinlik, yaprak min. örnek): (50, 5, 3)
+Seçilen RF ayarı: {'agac_sayisi': 100, 'derinlik': 5, 'yaprak_min_ornek': 3, 'bolunme_ozellik_sayisi': 1}
 
 TEST KÜMESİ KARŞILAŞTIRMASI
-Yöntem                                         Doğruluk Kesinlik Duyarlılık    F1 Yanlış alarm
-Sabit eşik (a) F1 en yüksek, 6+                    0.91     1.00       0.19  0.32         0.00
-Sabit eşik (b) yanlış alarm<=%5, 6+                0.91     1.00       0.19  0.32         0.00
-Rastgele Orman                                     0.96     0.77       0.99  0.87         0.04
-Rastgele Orman (başarısızlık oranı olmadan)        0.88     0.49       0.99  0.66         0.13
+Yöntem                                           DP   YP   YN    DN Doğruluk Kesinlik Duyarlılık    F1 Yanlış alarm
+Sabit eşik (a) F1 en yüksek, 1+                 373  716    4  1780     0.75     0.34       0.99  0.51        0.287
+Sabit eşik (b) yanlış alarm<=%5, 6+              83    1  294  2495     0.90     0.99       0.22  0.36        0.000
+Rastgele Orman                                  368   89    9  2407     0.97     0.81       0.98  0.88        0.036
+Rastgele Orman (başarısızlık oranı olmadan)     371  317    6  2179     0.89     0.54       0.98  0.70        0.127
 
-SENARYO BAZINDA (saldırı senaryolarında duyarlılık, normalde yanlış alarm oranı)
-Yöntem                                              yogun   yayilmis  cok_hesap     normal
-Sabit eşik (a) F1 en yüksek, 6+                      0.92       0.00       0.55       0.00
-Sabit eşik (b) yanlış alarm<=%5, 6+                  0.92       0.00       0.55       0.00
-Rastgele Orman                                       0.98       1.00       0.90       0.04
-Rastgele Orman (başarısızlık oranı olmadan)          0.98       1.00       0.90       0.13
+SENARYO BAZINDA (saldırı pencerelerinde duyarlılık, normal pencerelerde yanlış alarm oranı)
+Yöntem                                             yogun  yayilmis cok_hesap  karma duy.  karma YA  karma F1  normal YA
+Sabit eşik (a) F1 en yüksek, 1+                     1.00      1.00      0.95        0.97      0.24      0.72      0.293
+Sabit eşik (b) yanlış alarm<=%5, 6+                 0.92      0.00      0.55        0.30      0.00      0.46      0.000
+Rastgele Orman                                      0.98      1.00      0.90        0.93      0.02      0.94      0.038
+Rastgele Orman (başarısızlık oranı olmadan)         0.98      1.00      0.90        0.97      0.10      0.85      0.130
+
+DUYARLILIK FARKI (Rastgele Orman - sabit eşik (b))
+  yogun      +0.06
+  yayilmis   +1.00
+  cok_hesap  +0.35
+  karma      +0.63
+
+HATA ANALİZİ (Rastgele Orman)
+  Yanlış alarm veren normal pencereler: 89  senaryolar: {'normal': 84, 'karma': 5}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.2', 'hesap_cesitliligi': '1', 'ort_aralik': '300', 'min_aralik': '300', 'basarisizlik_orani': '1.0'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.2', 'hesap_cesitliligi': '1', 'ort_aralik': '300', 'min_aralik': '300', 'basarisizlik_orani': '1.0'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.2', 'hesap_cesitliligi': '1', 'ort_aralik': '300', 'min_aralik': '300', 'basarisizlik_orani': '1.0'}
+  Kaçırılan saldırı pencereleri: 9  senaryolar: {'cok_hesap': 2, 'karma': 6, 'yogun': 1}
+      {'basarisiz_sayi': '2', 'yogunluk': '0.4', 'hesap_cesitliligi': '1', 'ort_aralik': '39.0', 'min_aralik': '39.0', 'basarisizlik_orani': '1.0'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.2', 'hesap_cesitliligi': '1', 'ort_aralik': '300', 'min_aralik': '300', 'basarisizlik_orani': '0.5'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.2', 'hesap_cesitliligi': '1', 'ort_aralik': '300', 'min_aralik': '300', 'basarisizlik_orani': '0.5'}
 
 ÖZELLİK ÖNEMİ (doğrulama kümesinde, permütasyon yöntemi)
-  basarisizlik_orani   0.321
-  min_aralik           0.017
-  hesap_cesitliligi    0.004
-  basarisiz_sayi       0.002
-  ort_aralik           0.000
-  yogunluk             -0.000
+  basarisizlik_orani   0.320
+  hesap_cesitliligi    0.009
+  min_aralik           0.009
+  basarisiz_sayi       0.005
+  yogunluk             0.003
+  ort_aralik           0.003
 
 ######################################################################
 # PENCERE: 15 DAKİKA
 ######################################################################
 Pencere: 15 dakika
-Toplam pencere (satır): 11373
-Etiket dağılımı (0 normal, 1 saldırı): {0: 10491, 1: 882}
-Senaryo bazında pencere sayısı: {'normal': 10491, 'yogun': 99, 'cok_hesap': 55, 'yayilmis': 728}
+Toplam pencere (satır): 13052
+Etiket dağılımı (0 normal, 1 saldırı): {0: 11832, 1: 1220}
+Senaryo bazında pencere sayısı: {'normal': 10491, 'yogun': 99, 'cok_hesap': 55, 'yayilmis': 728, 'karma': 1679}
 
 Örnek satırlar (her senaryodan biri):
 {'senaryo': 'normal', 'etiket': 0, 'basarisiz_sayi': 1, 'yogunluk': 0.067, 'hesap_cesitliligi': 1, 'ort_aralik': 900, 'min_aralik': 900, 'basarisizlik_orani': 0.5}
 {'senaryo': 'yogun', 'etiket': 1, 'basarisiz_sayi': 32, 'yogunluk': 2.133, 'hesap_cesitliligi': 1, 'ort_aralik': 8.4, 'min_aralik': 1.0, 'basarisizlik_orani': 1.0}
 {'senaryo': 'cok_hesap', 'etiket': 1, 'basarisiz_sayi': 12, 'yogunluk': 0.8, 'hesap_cesitliligi': 8, 'ort_aralik': 28.1, 'min_aralik': 7.0, 'basarisizlik_orani': 1.0}
 {'senaryo': 'yayilmis', 'etiket': 1, 'basarisiz_sayi': 1, 'yogunluk': 0.067, 'hesap_cesitliligi': 1, 'ort_aralik': 900, 'min_aralik': 900, 'basarisizlik_orani': 1.0}
-egitim     pencere: 6626  saldırı:  464  normal: 6162  IP: 1062
-dogrulama  pencere: 2434  saldırı:  187  normal: 2247  IP: 354
-test       pencere: 2313  saldırı:  231  normal: 2082  IP: 354
+{'senaryo': 'karma', 'etiket': 0, 'basarisiz_sayi': 2, 'yogunluk': 0.133, 'hesap_cesitliligi': 1, 'ort_aralik': 28.0, 'min_aralik': 28.0, 'basarisizlik_orani': 0.667}
+egitim     pencere: 7600  saldırı:  634  normal: 6966  IP: 1086
+dogrulama  pencere: 2823  saldırı:  285  normal: 2538  IP: 362
+test       pencere: 2629  saldırı:  301  normal: 2328  IP: 362
 
 === (a) F1'i en yüksek eşik: eşik = pencerede 1+ başarısız giriş ===
-TEST  DP=231 YP=565 YN=0 DN=1517
-      Kesinlik=0.29  Duyarlılık=1.00  F1=0.45  Yanlış alarm oranı=0.27
+TEST  DP=299 YP=625 YN=2 DN=1703
+      Kesinlik=0.32  Duyarlılık=0.99  F1=0.49  Yanlış alarm oranı=0.27
       yogun      pencere:  20  yakalanan: 20 (duyarlılık 1.00)
       yayilmis   pencere: 201  yakalanan: 201 (duyarlılık 1.00)
       cok_hesap  pencere:  10  yakalanan: 10 (duyarlılık 1.00)
+      karma      pencere: 316  duyarlılık 0.97  yanlış alarm 0.24  F1 0.69
       normal     pencere: 2082  yanlış alarm: 565 (oran 0.27)
 
-=== (b) Yanlış alarm <= %5 koşullu eşik: eşik = pencerede 7+ başarısız giriş ===
-TEST  DP=25 YP=4 YN=206 DN=2078
-      Kesinlik=0.86  Duyarlılık=0.11  F1=0.19  Yanlış alarm oranı=0.00
+=== (b) Yanlış alarm <= %5 koşullu eşik: eşik = pencerede 6+ başarısız giriş ===
+TEST  DP=40 YP=12 YN=261 DN=2316
+      Kesinlik=0.77  Duyarlılık=0.13  F1=0.23  Yanlış alarm oranı=0.01
       yogun      pencere:  20  yakalanan: 19 (duyarlılık 0.95)
       yayilmis   pencere: 201  yakalanan: 0 (duyarlılık 0.00)
-      cok_hesap  pencere:  10  yakalanan: 6 (duyarlılık 0.60)
-      normal     pencere: 2082  yanlış alarm: 4 (oran 0.00)
-Seçilen RF ayarı (ağaç sayısı, derinlik, yaprak min. örnek): (50, None, 1)
+      cok_hesap  pencere:  10  yakalanan: 7 (duyarlılık 0.70)
+      karma      pencere: 316  duyarlılık 0.20  yanlış alarm 0.00  F1 0.33
+      normal     pencere: 2082  yanlış alarm: 11 (oran 0.01)
+Seçilen RF ayarı: {'agac_sayisi': 200, 'derinlik': None, 'yaprak_min_ornek': 1, 'bolunme_ozellik_sayisi': 1}
 
 TEST KÜMESİ KARŞILAŞTIRMASI
-Yöntem                                         Doğruluk Kesinlik Duyarlılık    F1 Yanlış alarm
-Sabit eşik (a) F1 en yüksek, 1+                    0.76     0.29       1.00  0.45         0.27
-Sabit eşik (b) yanlış alarm<=%5, 7+                0.91     0.86       0.11  0.19         0.00
-Rastgele Orman                                     0.99     0.93       1.00  0.96         0.01
-Rastgele Orman (başarısızlık oranı olmadan)        0.90     0.51       1.00  0.67         0.11
+Yöntem                                           DP   YP   YN    DN Doğruluk Kesinlik Duyarlılık    F1 Yanlış alarm
+Sabit eşik (a) F1 en yüksek, 1+                 299  625    2  1703     0.76     0.32       0.99  0.49        0.268
+Sabit eşik (b) yanlış alarm<=%5, 6+              40   12  261  2316     0.90     0.77       0.13  0.23        0.005
+Rastgele Orman                                  293   20    8  2308     0.99     0.94       0.97  0.95        0.009
+Rastgele Orman (başarısızlık oranı olmadan)     299  249    2  2079     0.90     0.55       0.99  0.70        0.107
 
-SENARYO BAZINDA (saldırı senaryolarında duyarlılık, normalde yanlış alarm oranı)
-Yöntem                                              yogun   yayilmis  cok_hesap     normal
-Sabit eşik (a) F1 en yüksek, 1+                      1.00       1.00       1.00       0.27
-Sabit eşik (b) yanlış alarm<=%5, 7+                  0.95       0.00       0.60       0.00
-Rastgele Orman                                       1.00       1.00       0.90       0.01
-Rastgele Orman (başarısızlık oranı olmadan)          1.00       1.00       1.00       0.11
+SENARYO BAZINDA (saldırı pencerelerinde duyarlılık, normal pencerelerde yanlış alarm oranı)
+Yöntem                                             yogun  yayilmis cok_hesap  karma duy.  karma YA  karma F1  normal YA
+Sabit eşik (a) F1 en yüksek, 1+                     1.00      1.00      1.00        0.97      0.24      0.69      0.271
+Sabit eşik (b) yanlış alarm<=%5, 6+                 0.95      0.00      0.70        0.20      0.00      0.33      0.005
+Rastgele Orman                                      1.00      1.00      1.00        0.89      0.01      0.92      0.008
+Rastgele Orman (başarısızlık oranı olmadan)         1.00      1.00      1.00        0.97      0.11      0.83      0.107
+
+DUYARLILIK FARKI (Rastgele Orman - sabit eşik (b))
+  yogun      +0.05
+  yayilmis   +1.00
+  cok_hesap  +0.30
+  karma      +0.69
+
+HATA ANALİZİ (Rastgele Orman)
+  Yanlış alarm veren normal pencereler: 20  senaryolar: {'normal': 17, 'karma': 3}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '900', 'min_aralik': '900', 'basarisizlik_orani': '1.0'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '900', 'min_aralik': '900', 'basarisizlik_orani': '1.0'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '900', 'min_aralik': '900', 'basarisizlik_orani': '1.0'}
+  Kaçırılan saldırı pencereleri: 8  senaryolar: {'karma': 8}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '900', 'min_aralik': '900', 'basarisizlik_orani': '0.5'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '900', 'min_aralik': '900', 'basarisizlik_orani': '0.5'}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '900', 'min_aralik': '900', 'basarisizlik_orani': '0.5'}
 
 ÖZELLİK ÖNEMİ (doğrulama kümesinde, permütasyon yöntemi)
-  basarisizlik_orani   0.615
-  min_aralik           0.049
-  ort_aralik           0.014
-  hesap_cesitliligi    0.003
-  yogunluk             -0.006
-  basarisiz_sayi       -0.007
+  basarisizlik_orani   0.534
+  ort_aralik           0.027
+  min_aralik           0.024
+  hesap_cesitliligi    0.007
+  yogunluk             0.002
+  basarisiz_sayi       0.001
 
 ######################################################################
 # PENCERE: 60 DAKİKA
 ######################################################################
 Pencere: 60 dakika
-Toplam pencere (satır): 10416
-Etiket dağılımı (0 normal, 1 saldırı): {0: 9818, 1: 598}
-Senaryo bazında pencere sayısı: {'normal': 9818, 'yogun': 55, 'cok_hesap': 39, 'yayilmis': 504}
+Toplam pencere (satır): 11714
+Etiket dağılımı (0 normal, 1 saldırı): {0: 10874, 1: 840}
+Senaryo bazında pencere sayısı: {'normal': 9818, 'yogun': 55, 'cok_hesap': 39, 'yayilmis': 504, 'karma': 1298}
 
 Örnek satırlar (her senaryodan biri):
 {'senaryo': 'normal', 'etiket': 0, 'basarisiz_sayi': 1, 'yogunluk': 0.017, 'hesap_cesitliligi': 1, 'ort_aralik': 3600, 'min_aralik': 3600, 'basarisizlik_orani': 0.5}
 {'senaryo': 'yogun', 'etiket': 1, 'basarisiz_sayi': 32, 'yogunluk': 0.533, 'hesap_cesitliligi': 1, 'ort_aralik': 8.4, 'min_aralik': 1.0, 'basarisizlik_orani': 1.0}
 {'senaryo': 'cok_hesap', 'etiket': 1, 'basarisiz_sayi': 12, 'yogunluk': 0.2, 'hesap_cesitliligi': 8, 'ort_aralik': 28.1, 'min_aralik': 7.0, 'basarisizlik_orani': 1.0}
 {'senaryo': 'yayilmis', 'etiket': 1, 'basarisiz_sayi': 1, 'yogunluk': 0.017, 'hesap_cesitliligi': 1, 'ort_aralik': 3600, 'min_aralik': 3600, 'basarisizlik_orani': 1.0}
-egitim     pencere: 6111  saldırı:  320  normal: 5791  IP: 1062
-dogrulama  pencere: 2184  saldırı:  116  normal: 2068  IP: 354
-test       pencere: 2121  saldırı:  162  normal: 1959  IP: 354
+{'senaryo': 'karma', 'etiket': 0, 'basarisiz_sayi': 2, 'yogunluk': 0.033, 'hesap_cesitliligi': 1, 'ort_aralik': 28.0, 'min_aralik': 28.0, 'basarisizlik_orani': 0.667}
+egitim     pencere: 6877  saldırı:  454  normal: 6423  IP: 1086
+dogrulama  pencere: 2475  saldırı:  181  normal: 2294  IP: 362
+test       pencere: 2362  saldırı:  205  normal: 2157  IP: 362
 
 === (a) F1'i en yüksek eşik: eşik = pencerede 1+ başarısız giriş ===
-TEST  DP=162 YP=527 YN=0 DN=1432
-      Kesinlik=0.24  Duyarlılık=1.00  F1=0.38  Yanlış alarm oranı=0.27
+TEST  DP=203 YP=581 YN=2 DN=1576
+      Kesinlik=0.26  Duyarlılık=0.99  F1=0.41  Yanlış alarm oranı=0.27
       yogun      pencere:  12  yakalanan: 12 (duyarlılık 1.00)
       yayilmis   pencere: 143  yakalanan: 143 (duyarlılık 1.00)
       cok_hesap  pencere:   7  yakalanan: 7 (duyarlılık 1.00)
+      karma      pencere: 241  duyarlılık 0.95  yanlış alarm 0.27  F1 0.59
       normal     pencere: 1959  yanlış alarm: 527 (oran 0.27)
 
-=== (b) Yanlış alarm <= %5 koşullu eşik: eşik = pencerede 10+ başarısız giriş ===
-TEST  DP=14 YP=6 YN=148 DN=1953
-      Kesinlik=0.70  Duyarlılık=0.09  F1=0.15  Yanlış alarm oranı=0.00
-      yogun      pencere:  12  yakalanan: 10 (duyarlılık 0.83)
-      yayilmis   pencere: 143  yakalanan: 0 (duyarlılık 0.00)
-      cok_hesap  pencere:   7  yakalanan: 4 (duyarlılık 0.57)
-      normal     pencere: 1959  yanlış alarm: 6 (oran 0.00)
-Seçilen RF ayarı (ağaç sayısı, derinlik, yaprak min. örnek): (100, None, 1)
+=== (b) Yanlış alarm <= %5 koşullu eşik: eşik = pencerede 6+ başarısız giriş ===
+TEST  DP=30 YP=16 YN=175 DN=2141
+      Kesinlik=0.65  Duyarlılık=0.15  F1=0.24  Yanlış alarm oranı=0.01
+      yogun      pencere:  12  yakalanan: 11 (duyarlılık 0.92)
+      yayilmis   pencere: 143  yakalanan: 5 (duyarlılık 0.03)
+      cok_hesap  pencere:   7  yakalanan: 6 (duyarlılık 0.86)
+      karma      pencere: 241  duyarlılık 0.19  yanlış alarm 0.01  F1 0.31
+      normal     pencere: 1959  yanlış alarm: 15 (oran 0.01)
+Seçilen RF ayarı: {'agac_sayisi': 50, 'derinlik': 3, 'yaprak_min_ornek': 1, 'bolunme_ozellik_sayisi': None}
 
 TEST KÜMESİ KARŞILAŞTIRMASI
-Yöntem                                         Doğruluk Kesinlik Duyarlılık    F1 Yanlış alarm
-Sabit eşik (a) F1 en yüksek, 1+                    0.75     0.24       1.00  0.38         0.27
-Sabit eşik (b) yanlış alarm<=%5, 10+               0.93     0.70       0.09  0.15         0.00
-Rastgele Orman                                     1.00     0.95       0.99  0.97         0.00
-Rastgele Orman (başarısızlık oranı olmadan)        0.90     0.44       0.99  0.61         0.10
+Yöntem                                           DP   YP   YN    DN Doğruluk Kesinlik Duyarlılık    F1 Yanlış alarm
+Sabit eşik (a) F1 en yüksek, 1+                 203  581    2  1576     0.75     0.26       0.99  0.41        0.269
+Sabit eşik (b) yanlış alarm<=%5, 6+              30   16  175  2141     0.92     0.65       0.15  0.24        0.007
+Rastgele Orman                                  185   14   20  2143     0.99     0.93       0.90  0.92        0.006
+Rastgele Orman (başarısızlık oranı olmadan)     203  228    2  1929     0.90     0.47       0.99  0.64        0.106
 
-SENARYO BAZINDA (saldırı senaryolarında duyarlılık, normalde yanlış alarm oranı)
-Yöntem                                              yogun   yayilmis  cok_hesap     normal
-Sabit eşik (a) F1 en yüksek, 1+                      1.00       1.00       1.00       0.27
-Sabit eşik (b) yanlış alarm<=%5, 10+                 0.83       0.00       0.57       0.00
-Rastgele Orman                                       1.00       1.00       0.86       0.00
-Rastgele Orman (başarısızlık oranı olmadan)          1.00       1.00       0.86       0.10
+SENARYO BAZINDA (saldırı pencerelerinde duyarlılık, normal pencerelerde yanlış alarm oranı)
+Yöntem                                             yogun  yayilmis cok_hesap  karma duy.  karma YA  karma F1  normal YA
+Sabit eşik (a) F1 en yüksek, 1+                     1.00      1.00      1.00        0.95      0.27      0.59      0.269
+Sabit eşik (b) yanlış alarm<=%5, 6+                 0.92      0.03      0.86        0.19      0.01      0.31      0.008
+Rastgele Orman                                      1.00      1.00      0.86        0.56      0.00      0.72      0.007
+Rastgele Orman (başarısızlık oranı olmadan)         1.00      1.00      1.00        0.95      0.11      0.77      0.105
+
+DUYARLILIK FARKI (Rastgele Orman - sabit eşik (b))
+  yogun      +0.08
+  yayilmis   +0.97
+  cok_hesap  +0.00
+  karma      +0.37
+
+HATA ANALİZİ (Rastgele Orman)
+  Yanlış alarm veren normal pencereler: 14  senaryolar: {'normal': 14}
+      {'basarisiz_sayi': '1', 'yogunluk': '0.017', 'hesap_cesitliligi': '1', 'ort_aralik': '3600', 'min_aralik': '3600', 'basarisizlik_orani': '1.0'}
+      {'basarisiz_sayi': '11', 'yogunluk': '0.183', 'hesap_cesitliligi': '1', 'ort_aralik': '107.4', 'min_aralik': '26.0', 'basarisizlik_orani': '0.917'}
+      {'basarisiz_sayi': '4', 'yogunluk': '0.067', 'hesap_cesitliligi': '1', 'ort_aralik': '121.3', 'min_aralik': '23.0', 'basarisizlik_orani': '1.0'}
+  Kaçırılan saldırı pencereleri: 20  senaryolar: {'karma': 19, 'cok_hesap': 1}
+      {'basarisiz_sayi': '2', 'yogunluk': '0.033', 'hesap_cesitliligi': '1', 'ort_aralik': '737.0', 'min_aralik': '737.0', 'basarisizlik_orani': '0.667'}
+      {'basarisiz_sayi': '5', 'yogunluk': '0.083', 'hesap_cesitliligi': '2', 'ort_aralik': '616.0', 'min_aralik': '37.0', 'basarisizlik_orani': '0.833'}
+      {'basarisiz_sayi': '3', 'yogunluk': '0.05', 'hesap_cesitliligi': '1', 'ort_aralik': '1117.0', 'min_aralik': '1048.0', 'basarisizlik_orani': '0.75'}
 
 ÖZELLİK ÖNEMİ (doğrulama kümesinde, permütasyon yöntemi)
   basarisizlik_orani   0.813
-  min_aralik           0.094
-  ort_aralik           0.020
-  hesap_cesitliligi    0.007
-  yogunluk             -0.001
-  basarisiz_sayi       -0.002
+  ort_aralik           0.148
+  min_aralik           0.074
+  basarisiz_sayi       0.000
+  yogunluk             0.000
+  hesap_cesitliligi    0.000

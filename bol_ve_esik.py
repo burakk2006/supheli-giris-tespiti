@@ -76,9 +76,13 @@ def rapor(ad, esik):
     print(f"\n=== {ad}: eşik = pencerede {esik}+ başarısız giriş ===")
     print(f"TEST  DP={m['dp']} YP={m['yp']} YN={m['yn']} DN={m['dn']}")
     print(f"      Kesinlik={m['kesinlik']:.2f}  Duyarlılık={m['duyarlilik']:.2f}  F1={m['f1']:.2f}  Yanlış alarm oranı={m['yanlis_alarm']:.2f}")
-    for sen in ["yogun", "yayilmis", "cok_hesap", "normal"]:
+    for sen in ["yogun", "yayilmis", "cok_hesap", "karma", "normal"]:
         alt = [s for s in test if s["senaryo"] == sen]
         if not alt: continue
+        if sen == "karma":      # hem normal hem saldırı penceresi içerir, bu yüzden bütün ölçütler verilir
+            k = olc([s["etiket"] for s in alt], tahmin_et(alt, esik))
+            print(f"      {sen:10s} pencere: {len(alt):3d}  duyarlılık {k['duyarlilik']:.2f}  yanlış alarm {k['yanlis_alarm']:.2f}  F1 {k['f1']:.2f}")
+            continue
         t = tahmin_et(alt, esik)
         if sen == "normal":
             print(f"      {sen:10s} pencere: {len(alt):3d}  yanlış alarm: {sum(t)} (oran {sum(t)/len(alt):.2f})")

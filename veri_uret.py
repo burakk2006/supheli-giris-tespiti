@@ -1,15 +1,17 @@
-"""Proje 13 - Adım 1 (v2): Gerçek logdaki dağılımlara yaklaştırılmış, etiketli sentetik oturum açma verisi üretir.
-Gerçek log (LogHub OpenSSH, 1007 IP) ölçümleri: IP başına deneme medyan 4, %90'ı 67, %99'u 7135;
+"""Proje 13 - Adım 1 (v3): Gerçek logdaki dağılımlara yaklaştırılmış, etiketli sentetik oturum açma verisi üretir.
+Gerçek log (LogHub OpenSSH, 1007 IP) ilk ölçümleri: IP başına deneme medyan 4, %90'ı 67, %99'u 7135
+("message repeated" satırları doğru sayılınca: 6, 70, 8755; üretim ayarları ilk ölçüme göredir);
 aktif kalma süresi medyan ~12 sn, %90'ı ~7 gün; IP'lerin %32'si birden fazla hesap dener.
-Senaryolar: normal, yogun (kısa patlamadan büyük seline), yayilmis (yavaş), cok_hesap.
+Senaryolar: normal, yogun (kısa patlamadan büyük seline), yayilmis (yavaş), cok_hesap,
+karma (aynı kaynaktan hem normal kullanıcı hem saldırgan girişleri gelir).
 Çıktı: veri.csv  (zaman, ip, kullanici, sonuc, senaryo, etiket)
-Kullanım: python veri_uret.py
+Kullanım: python veri_uret.py [tohum]     (varsayılan 42)
 """
-import csv, math, random
+import csv, math, random, sys
 from datetime import datetime, timedelta
 from collections import Counter
 
-TOHUM = 42
+TOHUM = int(sys.argv[1]) if len(sys.argv) > 1 else 42
 rnd = random.Random(TOHUM)
 BASLA = datetime(2026, 1, 5, 0, 0, 0)
 SURE_SAAT = 72
@@ -20,6 +22,7 @@ N_KILITLI = 100       # şifresini unutup uzun süre hata yapan normal kullanıc
 N_YOGUN = 40         # kısa sürede çok deneme (3 ile 2000 arası, çoğu küçük)
 N_YAYILMIS = 40      # saatlere yayılmış yavaş saldırı
 N_COKHESAP = 30      # çok hesaba dağılım (parola püskürtme)
+N_KARMA = 40         # normal ve şüpheli olayların birlikte görüldüğü ortak çıkışlı IP
 P_BASARI = 0.25      # saldırganın bir hesabı ele geçirme (başarılı giriş) olasılığı
 
 NORMAL_ADLAR = ["ayse", "mehmet", "ali", "zeynep", "can", "elif", "emre", "selin", "deniz", "burak"]
@@ -100,6 +103,30 @@ for _ in range(N_COKHESAP):
             t += sn(rnd.randint(5, 60))
         son = hesap
     basari_ekle(ip, son, t, "cok_hesap")
+
+# 5) Karma: ortak çıkışlı bir IP'de normal kullanıcılar çalışırken aynı IP'den saldırı da gelir.
+#    Normal olayların etiketi 0, saldırı olaylarının etiketi 1 kalır; senaryo adı hepsinde "karma"dır.
+def karma_uret(ip):
+    ilk = len(olaylar)
+    normal_uret(ip, rnd.sample(NORMAL_ADLAR, rnd.randint(4, 8)))
+    for i in range(ilk, len(olaylar)):
+        z, ip_, k, s, _, e = olaylar[i]
+        olaylar[i] = (z, ip_, k, s, "karma", e)
+    t, tur = rastgele_an(), rnd.choice(["yogun", "yayilmis", "cok_hesap"])
+    if tur == "yogun":
+        hesaplar, bekle = [rnd.choice(["root", "admin"])] * logu(5, 300), lambda: rnd.randint(1, 15)
+    elif tur == "yayilmis":
+        aralik = logu(600, 14400)
+        hesaplar, bekle = [rnd.choice(["root", "admin"])] * rnd.randint(6, 40), lambda: int(aralik * rnd.uniform(0.5, 1.5))
+    else:
+        hesaplar, bekle = rnd.sample(HESAPLAR, rnd.randint(4, 40)), lambda: rnd.randint(5, 60)
+    for hesap in hesaplar:
+        olaylar.append((t, ip, hesap, "basarisiz", "karma", 1))
+        t += sn(bekle())
+    basari_ekle(ip, hesaplar[-1], t, "karma")
+
+for _ in range(N_KARMA):
+    karma_uret(ip_uret())
 
 olaylar = [o for o in olaylar if o[0] < BASLA + timedelta(hours=SURE_SAAT + 6)]
 olaylar.sort(key=lambda o: o[0])

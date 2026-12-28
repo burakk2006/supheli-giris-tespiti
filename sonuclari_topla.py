@@ -8,7 +8,7 @@ env = dict(os.environ, PYTHONIOENCODING="utf-8")
 
 def calistir(*args):
     sonuc = subprocess.run([sys.executable, *args], capture_output=True, env=env)
-    return sonuc.stdout.decode("utf-8", errors="replace") + sonuc.stderr.decode("utf-8", errors="replace")
+    return (sonuc.stdout.decode("utf-8", errors="replace") + sonuc.stderr.decode("utf-8", errors="replace")).replace("\r", "")
 
 with open("sonuclar.txt", "w", encoding="utf-8") as cikti:
     for pencere in (5, 15, 60):
@@ -16,5 +16,5 @@ with open("sonuclar.txt", "w", encoding="utf-8") as cikti:
         cikti.write(f"\n{'#' * 70}\n# PENCERE: {pencere} DAKİKA\n{'#' * 70}\n")
         cikti.write(calistir("ozellik_cikar.py", str(pencere)))
         cikti.write(calistir("bol_ve_esik.py"))
-        cikti.write(calistir("rastgele_orman.py"))
+        cikti.write(calistir("rastgele_orman.py", str(pencere)))
 print("Bitti. Sonuçlar sonuclar.txt dosyasında.")

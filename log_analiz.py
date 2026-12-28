@@ -6,6 +6,7 @@ from collections import Counter
 
 LINE = re.compile(r'^(\w{3}\s+\d+\s[\d:]{8})\s\S+\ssshd\[(\d+)\]:\s(.*)$')
 FAILED = re.compile(r'Failed password for (?:invalid user\s+)?(\S+) from (\d+\.\d+\.\d+\.\d+)')
+TEKRAR = re.compile(r'^message repeated (\d+) times')   # sshd aynı mesajı N kez yazmak yerine tek satırda toplar
 INVALID = re.compile(r'Invalid user\s+(\S+) from (\d+\.\d+\.\d+\.\d+)')
 
 def parse(path):
@@ -17,7 +18,9 @@ def parse(path):
                 continue
             zaman, pid, mesaj = m.groups()
             if (r := FAILED.search(mesaj)):
-                kayitlar.append((zaman, r.group(1), r.group(2), 'failed_password'))
+                tekrar = TEKRAR.match(mesaj)
+                adet = int(tekrar.group(1)) if tekrar else 1
+                kayitlar += [(zaman, r.group(1), r.group(2), 'failed_password')] * adet
             elif (r := INVALID.search(mesaj)):
                 kayitlar.append((zaman, r.group(1), r.group(2), 'invalid_user'))
     return kayitlar

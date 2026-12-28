@@ -1,0 +1,27 @@
+giriş 1380  eşleşmeyen 0  pencere 453  şüpheli 123  normal 330
+senaryo/etiket: {('yogun', 1): 16, ('normal', 0): 300, ('yayilmis', 1): 63, ('karma', 0): 30, ('karma', 1): 27, ('cok_hesap', 1): 17}
+
+Sabit eşik (6+): dp=34  yp=2  yn=89  dn=328  dogruluk=0.799  kesinlik=0.944  duyarlilik=0.276  f1=0.428  yanlis_alarm=0.006
+   yogun      pencere   16  duyarlılık 0.88  yanlış alarm 0.00 (0)
+   yayilmis   pencere   63  duyarlılık 0.00  yanlış alarm 0.00 (0)
+   cok_hesap  pencere   17  duyarlılık 0.71  yanlış alarm 0.00 (0)
+   karma      pencere   57  duyarlılık 0.30  yanlış alarm 0.00 (0)
+   normal     pencere  300  duyarlılık 0.00  yanlış alarm 0.01 (2)
+
+Rastgele Orman: dp=111  yp=16  yn=12  dn=314  dogruluk=0.938  kesinlik=0.874  duyarlilik=0.902  f1=0.888  yanlis_alarm=0.048
+   yogun      pencere   16  duyarlılık 1.00  yanlış alarm 0.00 (0)
+   yayilmis   pencere   63  duyarlılık 0.95  yanlış alarm 0.00 (0)
+   cok_hesap  pencere   17  duyarlılık 1.00  yanlış alarm 0.00 (0)
+   karma      pencere   57  duyarlılık 0.67  yanlış alarm 0.10 (3)
+   normal     pencere  300  duyarlılık 0.00  yanlış alarm 0.04 (13)
+
+Rastgele Orman (oransız): dp=119  yp=52  yn=4  dn=278  dogruluk=0.876  kesinlik=0.696  duyarlilik=0.967  f1=0.810  yanlis_alarm=0.158
+   yogun      pencere   16  duyarlılık 0.94  yanlış alarm 0.00 (0)
+   yayilmis   pencere   63  duyarlılık 0.95  yanlış alarm 0.00 (0)
+   cok_hesap  pencere   17  duyarlılık 1.00  yanlış alarm 0.00 (0)
+   karma      pencere   57  duyarlılık 1.00  yanlış alarm 0.27 (8)
+   normal     pencere  300  duyarlılık 0.00  yanlış alarm 0.15 (44)
+
+Yanlış alarmlar [(('normal', 1, 1.0), 11), (('karma', 1, 1.0), 2), (('normal', 6, 1.0), 2), (('karma', 4, 0.5), 1)]
+
+Kaçırılanlar [(('karma', 1, 0.5), 4), (('yayilmis', 2, 1.0), 3), (('karma', 2, 0.667), 3), (('karma', 1, 0.25), 1), (('karma', 1, 0.333), 1)]

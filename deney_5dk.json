@@ -1,0 +1,335 @@
+{
+  "pencere_dk": 5,
+  "tohum": 42,
+  "ozellikler": [
+    "basarisiz_sayi",
+    "yogunluk",
+    "hesap_cesitliligi",
+    "ort_aralik",
+    "min_aralik",
+    "basarisizlik_orani"
+  ],
+  "surumler": {
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.3"
+  },
+  "bolme": {
+    "egitim": {
+      "pencere": 8219,
+      "supheli": 778,
+      "normal": 7441,
+      "supheli_yuzde": 9.5
+    },
+    "dogrulama": {
+      "pencere": 3103,
+      "supheli": 351,
+      "normal": 2752,
+      "supheli_yuzde": 11.3
+    },
+    "test": {
+      "pencere": 2873,
+      "supheli": 377,
+      "normal": 2496,
+      "supheli_yuzde": 13.1
+    }
+  },
+  "esik_a": 1,
+  "esik_b": 6,
+  "rf_ayar": {
+    "agac_sayisi": 100,
+    "derinlik": 5,
+    "yaprak_min_ornek": 3,
+    "bolunme_ozellik_sayisi": 1
+  },
+  "rf_oransiz_ayar": {
+    "agac_sayisi": 100,
+    "derinlik": null,
+    "yaprak_min_ornek": 3,
+    "bolunme_ozellik_sayisi": null
+  },
+  "genel": {
+    "esik_a": {
+      "dp": 373,
+      "yp": 716,
+      "yn": 4,
+      "dn": 1780,
+      "dogruluk": 0.7493908806126001,
+      "kesinlik": 0.34251606978879706,
+      "duyarlilik": 0.9893899204244032,
+      "f1": 0.5088676671214188,
+      "yao": 0.28685897435897434
+    },
+    "esik_b": {
+      "dp": 83,
+      "yp": 1,
+      "yn": 294,
+      "dn": 2495,
+      "dogruluk": 0.8973198746954403,
+      "kesinlik": 0.9880952380952381,
+      "duyarlilik": 0.22015915119363394,
+      "f1": 0.36008676789587857,
+      "yao": 0.00040064102564102563
+    },
+    "rf": {
+      "dp": 368,
+      "yp": 89,
+      "yn": 9,
+      "dn": 2407,
+      "dogruluk": 0.9658893143056039,
+      "kesinlik": 0.8052516411378556,
+      "duyarlilik": 0.9761273209549072,
+      "f1": 0.882494004796163,
+      "yao": 0.03565705128205128
+    },
+    "rf_oransiz": {
+      "dp": 371,
+      "yp": 317,
+      "yn": 6,
+      "dn": 2179,
+      "dogruluk": 0.8875739644970414,
+      "kesinlik": 0.5392441860465116,
+      "duyarlilik": 0.9840848806366048,
+      "f1": 0.6967136150234742,
+      "yao": 0.12700320512820512
+    }
+  },
+  "senaryo": {
+    "esik_a": {
+      "yogun": {
+        "dp": 48,
+        "yp": 0,
+        "yn": 0,
+        "dn": 0,
+        "dogruluk": 1.0,
+        "kesinlik": 1.0,
+        "duyarlilik": 1.0,
+        "f1": 1.0,
+        "yao": 0.0
+      },
+      "yayilmis": {
+        "dp": 217,
+        "yp": 0,
+        "yn": 0,
+        "dn": 0,
+        "dogruluk": 1.0,
+        "kesinlik": 1.0,
+        "duyarlilik": 1.0,
+        "f1": 1.0,
+        "yao": 0.0
+      },
+      "cok_hesap": {
+        "dp": 19,
+        "yp": 0,
+        "yn": 1,
+        "dn": 0,
+        "dogruluk": 0.95,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.95,
+        "f1": 0.9743589743589743,
+        "yao": 0.0
+      },
+      "karma": {
+        "dp": 89,
+        "yp": 67,
+        "yn": 3,
+        "dn": 212,
+        "dogruluk": 0.8113207547169812,
+        "kesinlik": 0.5705128205128205,
+        "duyarlilik": 0.967391304347826,
+        "f1": 0.717741935483871,
+        "yao": 0.24014336917562723
+      },
+      "normal": {
+        "dp": 0,
+        "yp": 649,
+        "yn": 0,
+        "dn": 1568,
+        "dogruluk": 0.7072620658547587,
+        "kesinlik": 0.0,
+        "duyarlilik": 0.0,
+        "f1": 0.0,
+        "yao": 0.2927379341452413
+      }
+    },
+    "esik_b": {
+      "yogun": {
+        "dp": 44,
+        "yp": 0,
+        "yn": 4,
+        "dn": 0,
+        "dogruluk": 0.9166666666666666,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "yao": 0.0
+      },
+      "yayilmis": {
+        "dp": 0,
+        "yp": 0,
+        "yn": 217,
+        "dn": 0,
+        "dogruluk": 0.0,
+        "kesinlik": 0.0,
+        "duyarlilik": 0.0,
+        "f1": 0.0,
+        "yao": 0.0
+      },
+      "cok_hesap": {
+        "dp": 11,
+        "yp": 0,
+        "yn": 9,
+        "dn": 0,
+        "dogruluk": 0.55,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.55,
+        "f1": 0.7096774193548387,
+        "yao": 0.0
+      },
+      "karma": {
+        "dp": 28,
+        "yp": 1,
+        "yn": 64,
+        "dn": 278,
+        "dogruluk": 0.8247978436657682,
+        "kesinlik": 0.9655172413793104,
+        "duyarlilik": 0.30434782608695654,
+        "f1": 0.46280991735537186,
+        "yao": 0.0035842293906810036
+      },
+      "normal": {
+        "dp": 0,
+        "yp": 0,
+        "yn": 0,
+        "dn": 2217,
+        "dogruluk": 1.0,
+        "kesinlik": 0.0,
+        "duyarlilik": 0.0,
+        "f1": 0.0,
+        "yao": 0.0
+      }
+    },
+    "rf": {
+      "yogun": {
+        "dp": 47,
+        "yp": 0,
+        "yn": 1,
+        "dn": 0,
+        "dogruluk": 0.9791666666666666,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.9791666666666666,
+        "f1": 0.9894736842105264,
+        "yao": 0.0
+      },
+      "yayilmis": {
+        "dp": 217,
+        "yp": 0,
+        "yn": 0,
+        "dn": 0,
+        "dogruluk": 1.0,
+        "kesinlik": 1.0,
+        "duyarlilik": 1.0,
+        "f1": 1.0,
+        "yao": 0.0
+      },
+      "cok_hesap": {
+        "dp": 18,
+        "yp": 0,
+        "yn": 2,
+        "dn": 0,
+        "dogruluk": 0.9,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.9,
+        "f1": 0.9473684210526316,
+        "yao": 0.0
+      },
+      "karma": {
+        "dp": 86,
+        "yp": 5,
+        "yn": 6,
+        "dn": 274,
+        "dogruluk": 0.9703504043126685,
+        "kesinlik": 0.945054945054945,
+        "duyarlilik": 0.9347826086956522,
+        "f1": 0.9398907103825138,
+        "yao": 0.017921146953405017
+      },
+      "normal": {
+        "dp": 0,
+        "yp": 84,
+        "yn": 0,
+        "dn": 2133,
+        "dogruluk": 0.9621109607577808,
+        "kesinlik": 0.0,
+        "duyarlilik": 0.0,
+        "f1": 0.0,
+        "yao": 0.037889039242219216
+      }
+    },
+    "rf_oransiz": {
+      "yogun": {
+        "dp": 47,
+        "yp": 0,
+        "yn": 1,
+        "dn": 0,
+        "dogruluk": 0.9791666666666666,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.9791666666666666,
+        "f1": 0.9894736842105264,
+        "yao": 0.0
+      },
+      "yayilmis": {
+        "dp": 217,
+        "yp": 0,
+        "yn": 0,
+        "dn": 0,
+        "dogruluk": 1.0,
+        "kesinlik": 1.0,
+        "duyarlilik": 1.0,
+        "f1": 1.0,
+        "yao": 0.0
+      },
+      "cok_hesap": {
+        "dp": 18,
+        "yp": 0,
+        "yn": 2,
+        "dn": 0,
+        "dogruluk": 0.9,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.9,
+        "f1": 0.9473684210526316,
+        "yao": 0.0
+      },
+      "karma": {
+        "dp": 89,
+        "yp": 28,
+        "yn": 3,
+        "dn": 251,
+        "dogruluk": 0.9164420485175202,
+        "kesinlik": 0.7606837606837606,
+        "duyarlilik": 0.967391304347826,
+        "f1": 0.8516746411483253,
+        "yao": 0.1003584229390681
+      },
+      "normal": {
+        "dp": 0,
+        "yp": 289,
+        "yn": 0,
+        "dn": 1928,
+        "dogruluk": 0.8696436626071268,
+        "kesinlik": 0.0,
+        "duyarlilik": 0.0,
+        "f1": 0.0,
+        "yao": 0.13035633739287325
+      }
+    }
+  },
+  "ozellik_onemi": {
+    "basarisizlik_orani": 0.31984310612113376,
+    "hesap_cesitliligi": 0.008620424548882599,
+    "min_aralik": 0.008520582966949363,
+    "basarisiz_sayi": 0.0053055923990605325,
+    "yogunluk": 0.0030089892358829084,
+    "ort_aralik": 0.002909797850770357
+  }
+}
