@@ -74,16 +74,18 @@ fig.subplots_adjust(left=0.1, right=0.97, top=0.81, bottom=0.14, wspace=0.22); f
 
 # 4) Özellik önemi (15 dakika)
 ADLAR = {"basarisiz_sayi": "Başarısız giriş sayısı", "yogunluk": "Giriş yoğunluğu", "hesap_cesitliligi": "Hesap çeşitliliği",
-         "ort_aralik": "Ortalama aralık", "min_aralik": "En kısa aralık", "basarisizlik_orani": "Başarısızlık oranı"}
+         "ort_aralik": "Ortalama aralık", "min_aralik": "En kısa aralık", "basarisizlik_orani": "Başarısızlık oranı",
+         "gecmis_basarisiz": "Geçmiş: başarısız giriş", "gecmis_hatali_pencere": "Geçmiş: yalnız hatalı pencere", "gecmis_basarili": "Geçmiş: başarılı giriş",
+         "hesap_basarisizlik_orani": "Hesap başarısızlık oranı", "hesap_hata_serisi": "Hesapta art arda hata"}
 onem = sorted(D[15]["ozellik_onemi"].items(), key=lambda x: x[1])
-fig, ax = plt.subplots(figsize=(8, 3.8))
+fig, ax = plt.subplots(figsize=(8, 5.2))
 for i, (k, v) in enumerate(onem):
     ax.barh(i, max(v, 0), 0.5, color=MAVI)
-    ax.text(max(v, 0) + 0.008, i, f"{v:.3f}".replace(".", ","), va="center", fontsize=10)
+    ax.text(max(v, 0) + 0.001, i, f"{v:.3f}".replace(".", ","), va="center", fontsize=10)
 ax.set_yticks(range(len(onem)), [ADLAR[k] for k, _ in onem])
 ax.set_xticks([]); ax.set_xlim(0, max(v for _, v in onem) * 1.15)
 ax.set_xlabel("Özellik karıştırıldığında F1'deki düşüş (doğrulama kümesi)")
 ax.spines[["top", "right", "bottom"]].set_visible(False); ax.tick_params(length=0)
 baslik(fig, "Özellik önemi, 15 dakikalık pencere")
-fig.subplots_adjust(left=0.25, right=0.97, top=0.88, bottom=0.12); fig.savefig("grafik_onem.png")
+fig.subplots_adjust(left=0.34, right=0.97, top=0.9, bottom=0.12); fig.savefig("grafik_onem.png")
 print("4 grafik yazıldı.")

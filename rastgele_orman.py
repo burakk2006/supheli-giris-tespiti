@@ -9,7 +9,7 @@ import numpy, sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.inspection import permutation_importance
 
-OZELLIKLER = ["basarisiz_sayi", "yogunluk", "hesap_cesitliligi", "ort_aralik", "min_aralik", "basarisizlik_orani"]
+from ozellik_cikar import OZELLIKLER, PENCERE_OZ
 
 def oku(ad):
     with open(ad + ".csv", encoding="utf-8") as f:
@@ -60,20 +60,25 @@ def rf_egit(ozellikler):
             ayar = dict(agac_sayisi=n, derinlik=d, yaprak_min_ornek=l, bolunme_ozellik_sayisi=mf)
     return en_iyi, ayar
 
+# Karşılaştırma modelleri: 6 özellikli ilk sürüm ve oran özellikleri çıkarılmış sürümler
 ORANSIZ = [o for o in OZELLIKLER if o != "basarisizlik_orani"]
-rf, ayar = rf_egit(OZELLIKLER)
-rf2, ayar2 = rf_egit(ORANSIZ)
-print(f"Seçilen RF ayarı: {ayar}")
+IKI_ORANSIZ = [o for o in ORANSIZ if o != "hesap_basarisizlik_orani"]
+MODELLER = {"rf": ("Rastgele Orman (11 özellik)", OZELLIKLER), "rf_temel": ("Rastgele Orman (ilk sürüm, 6 özellik)", PENCERE_OZ),
+            "rf_oransiz": ("RO, IP başarısızlık oranı olmadan", ORANSIZ), "rf_iki_oransiz": ("RO, iki oran özelliği de olmadan", IKI_ORANSIZ)}
+egitilen = {k: rf_egit(oz) for k, (_, oz) in MODELLER.items()}
+rf, ayar = egitilen["rf"]
+for k, (ad, _) in MODELLER.items():
+    print(f"Seçilen ayar, {ad}: {egitilen[k][1]}")
 
 gercek = y(test)
 e_a, e_b = esik_sec(), esik_sec(0.05)
 yontemler = {
     f"Sabit eşik (a) F1 en yüksek, {e_a}+": esik_tahmin(test, e_a),
     f"Sabit eşik (b) yanlış alarm<=%5, {e_b}+": esik_tahmin(test, e_b),
-    "Rastgele Orman": [int(t) for t in rf.predict(X(test, OZELLIKLER))],
-    "Rastgele Orman (başarısızlık oranı olmadan)": [int(t) for t in rf2.predict(X(test, ORANSIZ))],
 }
-KISA = ["esik_a", "esik_b", "rf", "rf_oransiz"]
+for k, (ad, oz) in MODELLER.items():
+    yontemler[ad] = [int(t) for t in egitilen[k][0].predict(X(test, oz))]
+KISA = ["esik_a", "esik_b", *MODELLER]
 
 print("\nTEST KÜMESİ KARŞILAŞTIRMASI")
 print(f"{'Yöntem':46s}{'DP':>5s}{'YP':>5s}{'YN':>5s}{'DN':>6s}{'Doğruluk':>9s}{'Kesinlik':>9s}{'Duyarlılık':>11s}{'F1':>6s}{'Yanlış alarm':>13s}")
@@ -100,7 +105,7 @@ for sen in ["yogun", "yayilmis", "cok_hesap", "karma"]:
     print(f"  {sen:10s} {senaryo_sonuc['rf'][sen]['duyarlilik'] - senaryo_sonuc['esik_b'][sen]['duyarlilik']:+.2f}")
 
 print("\nHATA ANALİZİ (Rastgele Orman)")
-rf_t = yontemler["Rastgele Orman"]
+rf_t = yontemler[MODELLER["rf"][0]]
 for ad, g, t in [("Yanlış alarm veren normal pencereler", 0, 1), ("Kaçırılan saldırı pencereleri", 1, 0)]:
     hatali = [s for i, s in enumerate(test) if gercek[i] == g and rf_t[i] == t]
     print(f"  {ad}: {len(hatali)}  senaryolar: {dict(Counter(s['senaryo'] for s in hatali))}")
@@ -111,7 +116,7 @@ print("\nÖZELLİK ÖNEMİ (doğrulama kümesinde, permütasyon yöntemi)")
 sonuc = permutation_importance(rf, X(dogrulama, OZELLIKLER), y(dogrulama), n_repeats=10, random_state=42, scoring="f1")
 onem = {ad: float(d) for ad, d in sorted(zip(OZELLIKLER, sonuc.importances_mean), key=lambda x: -x[1])}
 for ad, deger in onem.items():
-    print(f"  {ad:20s} {deger:.3f}")
+    print(f"  {ad:26s} {deger:.3f}")
 
 # ---- Deney kaydı (tekrarlanabilirlik için) ----
 def dagilim(liste):
@@ -122,7 +127,7 @@ if len(sys.argv) > 1:
     kayit = dict(pencere_dk=int(sys.argv[1]), tohum=42, ozellikler=OZELLIKLER,
                  surumler=dict(python=platform.python_version(), scikit_learn=sklearn.__version__, numpy=numpy.__version__),
                  bolme=dict(egitim=dagilim(egitim), dogrulama=dagilim(dogrulama), test=dagilim(test)),
-                 esik_a=e_a, esik_b=e_b, rf_ayar=ayar, rf_oransiz_ayar=ayar2,
+                 esik_a=e_a, esik_b=e_b, ayarlar={k: v[1] for k, v in egitilen.items()}, model_ozellikleri={k: v[1] for k, v in MODELLER.items()},
                  genel=genel, senaryo=senaryo_sonuc, ozellik_onemi=onem)
     with open(f"deney_{sys.argv[1]}dk.json", "w", encoding="utf-8") as f:
         json.dump(kayit, f, ensure_ascii=False, indent=2)
